@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   AppBar,
   Box,
@@ -27,6 +28,7 @@ const navItems = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <>
@@ -40,17 +42,31 @@ export default function Navbar() {
 
           {/* Desktop Menu */}
           <Box sx={{ display: { xs: "none", md: "flex" }, gap: 2 }}>
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                href={item.path}
-                style={{ textDecoration: "none" }}
-              >
-                <Button sx={{ color: "#fff", textTransform: "none" }}>
-                  {item.label}
-                </Button>
-              </Link>
-            ))}
+            {navItems.map((item) => {
+              const isActive = pathname === item.path;
+
+              return (
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  style={{ textDecoration: "none" }}
+                >
+                  <Button
+                    sx={{
+                      color: isActive ? "#00e5ff" : "#fff",
+                      textTransform: "none",
+                      borderBottom: isActive
+                        ? "2px solid #00e5ff"
+                        : "2px solid transparent",
+                      borderRadius: 0,
+                      transition: "0.3s"
+                    }}
+                  >
+                    {item.label}
+                  </Button>
+                </Link>
+              );
+            })}
           </Box>
 
           {/* Mobile Menu Button */}
@@ -71,23 +87,37 @@ export default function Navbar() {
         <Box sx={{ width: 250, pt: 2 }}>
 
           <List>
-            {navItems.map((item) => (
-              <ListItem key={item.path} disablePadding>
-                <Link
-                  href={item.path}
-                  style={{
-                    textDecoration: "none",
-                    color: "inherit",
-                    width: "100%"
-                  }}
-                  onClick={() => setOpen(false)}
-                >
-                  <ListItemButton>
-                    <ListItemText primary={item.label} />
-                  </ListItemButton>
-                </Link>
-              </ListItem>
-            ))}
+            {navItems.map((item) => {
+              const isActive = pathname === item.path;
+
+              return (
+                <ListItem key={item.path} disablePadding>
+                  <Link
+                    href={item.path}
+                    style={{
+                      textDecoration: "none",
+                      color: "inherit",
+                      width: "100%"
+                    }}
+                    onClick={() => setOpen(false)}
+                  >
+                    <ListItemButton
+                      sx={{
+                        backgroundColor: isActive
+                          ? "rgba(0,229,255,0.1)"
+                          : "transparent",
+                        color: isActive ? "#00e5ff" : "inherit",
+                        borderLeft: isActive
+                          ? "3px solid #00e5ff"
+                          : "3px solid transparent"
+                      }}
+                    >
+                      <ListItemText primary={item.label} />
+                    </ListItemButton>
+                  </Link>
+                </ListItem>
+              );
+            })}
           </List>
 
         </Box>
