@@ -1,66 +1,51 @@
-"use client";
-
-import {
-  Box,
-  Container,
-  Typography,
-  Card,
-  CardContent,
-  Button,
-  Grid
-} from "@mui/material";
-import Link from "next/link";
-
 const blogs = [
   {
-    slug: "saas-metrics",
-    title: "Key SaaS Metrics Every Startup Should Track",
-    desc: "Learn about MRR, churn rate, CAC, and other important metrics.",
+    slug: "nextjs-performance",
+    title: "Improving Performance in Next.js",
+    description: "Learn how to optimize your Next.js applications.",
   },
   {
-    slug: "user-behavior",
-    title: "Understanding User Behavior with Analytics",
-    desc: "Track user journeys and improve engagement using data.",
+    slug: "seo-best-practices",
+    title: "SEO Best Practices",
+    description: "How to improve SEO using Next.js features.",
   },
   {
-    slug: "growth-strategies",
-    title: "Data-Driven Growth Strategies",
-    desc: "Use analytics insights to scale your startup faster.",
+    slug: "modern-ui-design",
+    title: "Modern UI Design Tips",
+    description: "Build beautiful responsive interfaces.",
   },
 ];
 
-export default function BlogPage() {
+export default function Blog() {
   return (
-    <Box sx={{ py: 10 }}>
-      <Container maxWidth="md">
+    <main className="px-8 py-16">
 
-        <Typography variant="h4" gutterBottom>
-          Analytics Blog
-        </Typography>
+      <h1 className="text-4xl font-bold text-center mb-12">
+        Blog
+      </h1>
 
-        <Grid container spacing={3} sx={{ mt: 2 }}>
-          {blogs.map((blog) => (
-            <Grid key={blog.slug} size={{ xs: 12 }}>
-              <Card sx={{ p: 2 }}>
-                <CardContent>
-                  <Typography variant="h6">
-                    {blog.title}
-                  </Typography>
+      <div className="grid md:grid-cols-3 gap-8">
 
-                  <Typography sx={{ my: 1, color: "gray" }}>
-                    {blog.desc}
-                  </Typography>
+        {blogs.map((blog) => (
+          <a
+            key={blog.slug}
+            href={`/blog/${blog.slug}`}
+            className="p-6 border rounded-lg shadow hover:shadow-lg transition"
+          >
 
-                  <Link href={`/blog/${blog.slug}`}>
-                    <Button size="small">Read More →</Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
+            <h2 className="text-xl font-semibold mb-3">
+              {blog.title}
+            </h2>
 
-      </Container>
-    </Box>
+            <p className="text-gray-600">
+              {blog.description}
+            </p>
+
+          </a>
+        ))}
+
+      </div>
+
+    </main>
   );
 }
